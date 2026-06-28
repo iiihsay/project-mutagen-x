@@ -1,0 +1,98 @@
+{
+  "TP53": {
+    "name": "Tumor Protein p53",
+    "chromosome": "17",
+    "description": "Known as the 'guardian of the genome', TP53 encodes a crucial tumor suppressor protein that regulates cell division, prevents mutations, and triggers cell cycle arrest or apoptosis in response to DNA damage.",
+    "exons": 11,
+    "aa_length": 393,
+    "pathways": [
+      "p53 Signaling Pathway",
+      "Cell Cycle Arrest & DNA Repair",
+      "Apoptosis Induction"
+    ],
+    "therapeutics": [
+      {
+        "name": "APR-246 (Eprenetapopt)",
+        "mechanism": "Reactivates mutant p53 by restoring its wild-type conformation and inducing apoptosis in cancer cells.",
+        "status": "Clinical Trials (Phase II/III)"
+      },
+      {
+        "name": "MDM2 Inhibitors (e.g., Idasanutlin)",
+        "mechanism": "Prevents MDM2-mediated degradation of p53, restoring active p53 levels (for wild-type or partially active variants).",
+        "status": "Clinical Trials"
+      }
+    ],
+    "structure_domains": [
+      {"name": "N-terminal Transactivation Domain (TAD)", "start": 1, "end": 61},
+      {"name": "Proline-Rich Domain", "start": 62, "end": 92},
+      {"name": "Core DNA-Binding Domain (DBD)", "start": 93, "end": 292},
+      {"name": "Tetramerization Domain (OD)", "start": 325, "end": 356},
+      {"name": "C-terminal Regulatory Domain (CTD)", "start": 363, "end": 393}
+    ]
+  },
+  "BRCA1": {
+    "name": "Breast Cancer 1, Early Onset",
+    "chromosome": "17",
+    "description": "BRCA1 encodes a tumor suppressor protein involved in homologous recombination DNA repair, transcriptional regulation, and chromatin remodeling. Mutations lead to severe genomic instability and susceptibility to breast, ovarian, and prostate cancers.",
+    "exons": 23,
+    "aa_length": 1863,
+    "pathways": [
+      "Homologous Recombination (HR) DNA Repair",
+      "G2/M Cell Cycle Checkpoint Control",
+      "Ubiquitin Ligase Activity"
+    ],
+    "therapeutics": [
+      {
+        "name": "Olaparib (Lynparza)",
+        "mechanism": "PARP inhibitor that exploits synthetic lethality in BRCA1-deficient cells by trapping PARP on DNA, causing double-strand breaks that cannot be repaired.",
+        "status": "FDA Approved"
+      },
+      {
+        "name": "Talazoparib (Talzenna)",
+        "mechanism": "Highly potent PARP inhibitor and PARP-trapper, leading to cell death in BRCA-mutated tumor lines.",
+        "status": "FDA Approved"
+      },
+      {
+        "name": "Platinum-based Chemotherapies (e.g., Cisplatin)",
+        "mechanism": "Induces double-strand DNA crosslinks, which BRCA1-deficient cells cannot repair, leading to selective cytotoxicity.",
+        "status": "FDA Approved / Standard of Care"
+      }
+    ],
+    "structure_domains": [
+      {"name": "RING Finger Domain", "start": 1, "end": 109},
+      {"name": "BRCA1 Serine Cluster Domain (SCD)", "start": 1280, "end": 1524},
+      {"name": "BRCT Domains (C-terminus)", "start": 1646, "end": 1863}
+    ]
+  },
+  "CFTR": {
+    "name": "Cystic Fibrosis Transmembrane Conductance Regulator",
+    "chromosome": "7",
+    "description": "CFTR encodes an ABC transporter-class ion channel that conducts chloride and thiocyanate ions across epithelial cell membranes. Dysfunction causes Cystic Fibrosis, leading to thick mucus build-up in lungs, pancreas, and gastrointestinal tracts.",
+    "exons": 27,
+    "aa_length": 1480,
+    "pathways": [
+      "Epithelial Chloride & Bicarbonate Transport",
+      "Fluid Secretion and Mucus Clearance Regulation",
+      "ASND / ENaC Channel Regulation"
+    ],
+    "therapeutics": [
+      {
+        "name": "Ivacaftor (Kalydeco)",
+        "mechanism": "CFTR Potentiator that increases the gating probability (open time) of the CFTR channel on the cell surface.",
+        "status": "FDA Approved (for gating mutations like G551D)"
+      },
+      {
+        "name": "Lumacaftor / Tezacaftor / Elexacaftor",
+        "mechanism": "CFTR Correctors that act as pharmacological chaperones to assist in the folding and trafficking of mutant CFTR (e.g., F508del) to the cell membrane.",
+        "status": "FDA Approved (Trikafta/Orkambi combinations)"
+      }
+    ],
+    "structure_domains": [
+      {"name": "N-terminal Membrane Spanning Domain 1 (MSD1)", "start": 1, "end": 350},
+      {"name": "Nucleotide Binding Domain 1 (NBD1)", "start": 380, "end": 650},
+      {"name": "Regulatory (R) Domain", "start": 650, "end": 850},
+      {"name": "Membrane Spanning Domain 2 (MSD2)", "start": 850, "end": 1150},
+      {"name": "Nucleotide Binding Domain 2 (NBD2)", "start": 1150, "end": 1420}
+    ]
+  }
+}
