@@ -1797,7 +1797,7 @@ table.mutations-table tr:hover td {
     padding: 0 !important;
     max-width: 100% !important;
   }
-  header, .nav-tabs, .stats-strip, .report-controls-panel, footer, .btn-primary, .btn-sec, .chatbot-widget, .genomics-bg-particles {
+  header, .nav-tabs, .stats-strip, .report-controls-panel, footer, .btn-primary, .btn-sec, .chatbot-widget, .genomics-bg-particles, .header-socials {
     display: none !important;
   }
   .report-layout {
@@ -1809,4 +1809,38 @@ table.mutations-table tr:hover td {
     border: none !important;
     padding: 0 !important;
   }
+}
+
+/* Header Developer Social Links */
+.header-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-link {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.social-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 15px var(--color-accent-glow);
+  transform: translateY(-2px);
+}
+
+.social-link svg, .social-link i {
+  width: 18px;
+  height: 18px;
 }
