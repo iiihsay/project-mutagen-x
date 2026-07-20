@@ -93,62 +93,6 @@
     <main id="overviewTab" class="tab-content active">
       <div class="dashboard-grid">
         
-        <!-- Hero panel -->
-        <div class="glass-panel hero-banner grid-col-full" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; position: relative;">
-          <div style="flex: 1; max-width: 820px;">
-            <h2>AI-Based Mutation Pathogenicity Classifier</h2>
-            <p>
-              Welcome to the Mutation Impact Predictor platform. This application integrates curated clinical ground-truth classifications from the NCBI ClinVar database with client-side bioinformatics tools to analyze missense mutations. Our classifier computes biochemical differences (Grantham Distance), site conservation scores (phyloP), and structural domain environments to predict the impact on protein stability and function.
-            </p>
-            <button class="btn-primary" onclick="document.querySelector('.tab-btn[data-tab=\'predictor\']').click()">
-              Open Predictor Console <i data-lucide="arrow-right"></i>
-            </button>
-          </div>
-          <!-- 3D DNA Helix Animation Sticker -->
-          <div class="hero-dna-sticker">
-            <div class="dna-helix-3d">
-              <div class="dna-node" style="--i:1; --delay:0s; --color:var(--color-accent)"></div>
-              <div class="dna-rung" style="--i:1; --delay:0s;"></div>
-              <div class="dna-node" style="--i:1; --delay:2s; --color:var(--color-purple)"></div>
-              
-              <div class="dna-node" style="--i:2; --delay:0.4s; --color:var(--color-accent)"></div>
-              <div class="dna-rung" style="--i:2; --delay:0.4s;"></div>
-              <div class="dna-node" style="--i:2; --delay:2.4s; --color:var(--color-purple)"></div>
-              
-              <div class="dna-node" style="--i:3; --delay:0.8s; --color:var(--color-accent)"></div>
-              <div class="dna-rung" style="--i:3; --delay:0.8s;"></div>
-              <div class="dna-node" style="--i:3; --delay:2.8s; --color:var(--color-purple)"></div>
-
-              <div class="dna-node" style="--i:4; --delay:1.2s; --color:var(--color-accent)"></div>
-              <div class="dna-rung" style="--i:4; --delay:1.2s;"></div>
-              <div class="dna-node" style="--i:4; --delay:3.2s; --color:var(--color-purple)"></div>
-
-              <div class="dna-node" style="--i:5; --delay:1.6s; --color:var(--color-accent)"></div>
-              <div class="dna-rung" style="--i:5; --delay:1.6s;"></div>
-              <div class="dna-node" style="--i:5; --delay:3.6s; --color:var(--color-purple)"></div>
-
-              <div class="dna-node" style="--i:6; --delay:2.0s; --color:var(--color-accent)"></div>
-              <div class="dna-rung" style="--i:6; --delay:2.0s;"></div>
-              <div class="dna-node" style="--i:6; --delay:4.0s; --color:var(--color-purple)"></div>
-
-              <div class="dna-node" style="--i:7; --delay:2.4s; --color:var(--color-accent)"></div>
-              <div class="dna-rung" style="--i:7; --delay:2.4s;"></div>
-              <div class="dna-node" style="--i:7; --delay:4.4s; --color:var(--color-purple)"></div>
-
-              <div class="dna-node" style="--i:8; --delay:2.8s; --color:var(--color-accent)"></div>
-              <div class="dna-rung" style="--i:8; --delay:2.8s;"></div>
-              <div class="dna-node" style="--i:8; --delay:4.8s; --color:var(--color-purple)"></div>
-
-              <div class="dna-node" style="--i:9; --delay:3.2s; --color:var(--color-accent)"></div>
-              <div class="dna-rung" style="--i:9; --delay:3.2s;"></div>
-              <div class="dna-node" style="--i:9; --delay:5.2s; --color:var(--color-purple)"></div>
-
-              <div class="dna-node" style="--i:10; --delay:3.6s; --color:var(--color-accent)"></div>
-              <div class="dna-rung" style="--i:10; --delay:3.6s;"></div>
-              <div class="dna-node" style="--i:10; --delay:5.6s; --color:var(--color-purple)"></div>
-            </div>
-          </div>
-        </div>
 
         <!-- Pathogenicity Distribution Chart -->
         <div class="glass-panel" style="position: relative; overflow: hidden;">
@@ -236,9 +180,7 @@
           <div class="form-group">
             <label for="predGene">Select Gene</label>
             <select id="predGene" class="form-input">
-              <option value="TP53">TP53 (Tumor Suppressor)</option>
-              <option value="BRCA1">BRCA1 (DNA Repair)</option>
-              <option value="CFTR">CFTR (Ion Channel)</option>
+              <!-- Dynamically populated -->
             </select>
           </div>
 
@@ -407,9 +349,7 @@
           
           <select id="catalogGeneFilter" class="form-input">
             <option value="">All Genes</option>
-            <option value="TP53">TP53</option>
-            <option value="BRCA1">BRCA1</option>
-            <option value="CFTR">CFTR</option>
+            <!-- Dynamically populated -->
           </select>
           
           <select id="catalogClassFilter" class="form-input">

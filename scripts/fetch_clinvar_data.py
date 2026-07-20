@@ -126,7 +126,7 @@ def parse_summary(uid, data):
     }
 
 def main():
-    genes = ["TP53", "BRCA1", "CFTR"]
+    genes = ["TP53", "BRCA1", "CFTR", "EGFR", "KRAS"]
     clinsigs = ["pathogenic", "benign", "uncertain significance"]
     
     all_compiled = []

@@ -1,3 +1,4 @@
+# Grid search optimizer script for Mutation Pathogenicity Classifier
 import json
 import math
 import re
@@ -55,9 +56,9 @@ def estimate_conservation_score(gene, position, domain):
     base_val = 1.2
     if domain:
         domain_name = domain["name"].lower()
-        if any(x in domain_name for x in ["dna-binding", "ring finger", "brct"]):
+        if any(x in domain_name for x in ["dna-binding", "ring finger", "brct", "kinase", "catalytic", "gtpase", "g-domain"]):
             base_val = 3.1
-        elif any(x in domain_name for x in ["transactivation", "regulatory", "proline-rich"]):
+        elif any(x in domain_name for x in ["transactivation", "regulatory", "proline-rich", "hypervariable"]):
             base_val = 0.5
         elif any(x in domain_name for x in ["binding", "membrane"]):
             base_val = 2.2
@@ -92,7 +93,7 @@ def predict_mutation_impact(gene, position, wild_type, mutant, gene_metadata, w_
     domain_score = 0.2
     if active_domain:
         domain_name = active_domain["name"].lower()
-        if any(x in domain_name for x in ["dna-binding", "active site", "ring finger", "brct"]):
+        if any(x in domain_name for x in ["dna-binding", "active site", "ring finger", "brct", "kinase", "catalytic", "gtpase", "g-domain"]):
             domain_score = 0.9
         elif any(x in domain_name for x in ["binding", "membrane"]):
             domain_score = 0.7
@@ -148,7 +149,7 @@ def parse_protein_change(string, title=None):
 
 def get_gene_from_title(title, default_gene):
     if not title: return default_gene
-    match = re.search(r"\((TP53|BRCA1|CFTR)\)", title)
+    match = re.search(r"\(([^)]+)\)", title)
     if match:
         return match.group(1)
     return default_gene

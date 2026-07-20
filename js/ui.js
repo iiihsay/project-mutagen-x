@@ -4,7 +4,7 @@
  * background animation rendering, and HelixAI Chatbot integration.
  */
 
-import { predictMutationImpact, getAAByCode, getGranthamCategory } from './predictor.js';
+import { predictMutationImpact, getAAByCode, getGranthamCategory, setVariantLookup } from './predictor.js';
 import { initOverviewCharts, initPredictorRadar, initRocCurve } from './charts.js';
 import { processChatbotMessage } from './chatbot.js';
 
@@ -32,7 +32,7 @@ export function bootstrapUI(mutations, genes) {
   mutations.forEach(m => {
     // 1. Correct gene symbol from title (e.g. LOC126862571 -> BRCA1)
     if (m.title) {
-      const geneMatch = m.title.match(/\((TP53|BRCA1|CFTR)\)/);
+      const geneMatch = m.title.match(new RegExp('\\(([^)]+)\\)'));
       if (geneMatch) {
         m.gene = geneMatch[1];
       }
@@ -55,6 +55,30 @@ export function bootstrapUI(mutations, genes) {
   appState.mutations = mutations;
   appState.genes = genes;
   appState.catalogFiltered = [...mutations];
+  setVariantLookup(mutations);
+
+  // Dynamically populate gene selectors from genes metadata configuration
+  const predGeneSelect = document.getElementById('predGene');
+  if (predGeneSelect) {
+    predGeneSelect.innerHTML = '';
+    Object.keys(genes).forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g;
+      opt.textContent = `${g} (${genes[g].name})`;
+      predGeneSelect.appendChild(opt);
+    });
+  }
+
+  const catalogGeneFilter = document.getElementById('catalogGeneFilter');
+  if (catalogGeneFilter) {
+    catalogGeneFilter.innerHTML = '<option value="">All Genes</option>';
+    Object.keys(genes).forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g;
+      opt.textContent = g;
+      catalogGeneFilter.appendChild(opt);
+    });
+  }
 
   registerTabListeners();
   registerPredictorListeners();

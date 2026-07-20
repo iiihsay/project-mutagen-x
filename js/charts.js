@@ -80,20 +80,17 @@ export function initOverviewCharts(mutations) {
   }
 
   // 2. Gene breakdown
-  const geneBreakdown = {
-    "TP53": { pathogenic: 0, benign: 0, vus: 0 },
-    "BRCA1": { pathogenic: 0, benign: 0, vus: 0 },
-    "CFTR": { pathogenic: 0, benign: 0, vus: 0 }
-  };
+  const geneBreakdown = {};
 
   mutations.forEach(m => {
     const g = m.gene;
-    const sig = m.clinical_significance.toLowerCase();
-    if (geneBreakdown[g]) {
-      if (sig.includes("pathogenic")) geneBreakdown[g].pathogenic++;
-      else if (sig.includes("benign")) geneBreakdown[g].benign++;
-      else geneBreakdown[g].vus++;
+    if (!geneBreakdown[g]) {
+      geneBreakdown[g] = { pathogenic: 0, benign: 0, vus: 0 };
     }
+    const sig = m.clinical_significance.toLowerCase();
+    if (sig.includes("pathogenic")) geneBreakdown[g].pathogenic++;
+    else if (sig.includes("benign")) geneBreakdown[g].benign++;
+    else geneBreakdown[g].vus++;
   });
 
   const barCtx = document.getElementById("overviewGeneBar")?.getContext("2d");
